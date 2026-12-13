@@ -182,19 +182,6 @@ if (phonesRow && finePointer.matches && !calm.matches) {
 // the custom properties are read inside .phone's transform
 $$(".phone").forEach((p) => { p.style.setProperty("--tx", "0deg"); p.style.setProperty("--ty", "0deg"); });
 
-/* ---------- About photo: tap to switch between print and full colour ---------- */
-const duo = $(".duotone");
-if (duo) {
-  const hint = $(".duotone-hint", duo);
-  if (!finePointer.matches) hint.textContent = "Tap for colour";
-  duo.addEventListener("click", () => {
-    const on = duo.getAttribute("aria-pressed") !== "true";
-    duo.setAttribute("aria-pressed", String(on));
-    duo.setAttribute("aria-label", on ? "Show the photo as a print" : "Show the photo in full colour");
-    hint.textContent = on ? (finePointer.matches ? "Click to print it again" : "Tap to print it again") : (finePointer.matches ? "Hover for colour" : "Tap for colour");
-  });
-}
-
 /* ---------- Copy email ---------- */
 $$("[data-copy]").forEach((btn) => {
   const label = btn.textContent;

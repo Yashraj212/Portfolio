@@ -23,8 +23,9 @@
   <meta property="og:image" content="images/work/bc-home-light.jpg">
 
   <link rel="icon" href="images/brand/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="preload" href="fonts/Poppins-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -186,25 +187,12 @@
     </section>
 
     <!-- ============ ABOUT ============
-         The photo is printed in the two inks; hover (or tap) shows it in full colour. -->
+         The photo in its own colours, with the two ink plates offset behind it. -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <button class="duotone" type="button" aria-pressed="false" aria-label="Show the photo in full colour">
+        <figure class="portrait print">
           <img src="images/me.jpg" alt="Yashraj Chavan in white wraparound sunglasses and a black and white patterned shirt, leaning on a railing by the sea under a cloudy sky" width="1080" height="1350" loading="lazy">
-          <img class="ink-print" src="images/me.jpg" alt="" width="1080" height="1350" loading="lazy">
-          <span class="duotone-hint" aria-hidden="true">Hover for colour</span>
-        </button>
-        <!-- The ink-print look: shadows in deep blue, midtones in red, highlights in paper -->
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-          <filter id="riso" color-interpolation-filters="sRGB">
-            <feColorMatrix type="saturate" values="0"/>
-            <feComponentTransfer>
-              <feFuncR type="table" tableValues="0.106 0.871 0.957"/>
-              <feFuncG type="table" tableValues="0.165 0.141 0.945"/>
-              <feFuncB type="table" tableValues="0.561 0.188 0.937"/>
-            </feComponentTransfer>
-          </filter>
-        </svg>
+        </figure>
         <div class="about-copy">
           <h2 class="h2" id="about-title">Hi, I'm Yashraj.</h2>
           <p class="about-big">I'd rather build one site a business owner is proud to send people to than ten that look like everyone else's.</p>
@@ -384,6 +372,6 @@
     <figure class="lb-figure"><img alt=""><figcaption class="lb-cap"><strong></strong> <span></span></figcaption></figure>
   </dialog>
 
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>
