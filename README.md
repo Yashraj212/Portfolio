@@ -1,19 +1,22 @@
 # Yashraj Chavan, portfolio
 
-A one-page portfolio, built on the same design system as the
-[BodyCulture Tattoo Studio](https://chrollo1754.github.io/bodyculturetattoo/) site:
-Poppins, a stone (light) and charcoal (dark) palette, a rust accent and the four-point
-star as the only ornament. Plain HTML, CSS and JavaScript, no build step.
+A one-page portfolio styled like a two-colour risograph print: signal red (`#de2430`)
+and ultramarine (`#2340c9`) on warm paper, overlapping where they meet, with a dark
+mode that keeps the same two inks. One typeface, Bricolage Grotesque. The main case
+study is the [BodyCulture Tattoo Studio](https://chrollo1754.github.io/bodyculturetattoo/)
+site. Plain HTML, CSS and JavaScript, no build step.
 
 ## Files
 
 ```
 index.html        the whole page
 css/style.css     all styles (theme colours at the top)
-js/main.js        theme switch, menu, moving strip, self-scrolling screens, photo viewer, contact form
+js/main.js        theme switch, menu, hero pointer effects, case-study screen swap,
+                  self-scrolling screens, phone tilt, photo print toggle, copy email,
+                  photo viewer, process line, contact form
 images/work/      screenshots of the BodyCulture site (light, dark, phone, full page)
 images/brand/     favicon
-fonts/            Poppins (self-hosted, OFL licence)
+fonts/            Bricolage Grotesque (self-hosted, OFL licence)
 ```
 
 ## Contact details
