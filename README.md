@@ -16,13 +16,11 @@ images/brand/     favicon
 fonts/            Poppins (self-hosted, OFL licence)
 ```
 
-## Still to fill in
+## Contact details
 
-Search the code for `todo`:
-
-- **Email**: set `CONTACT.email` at the top of `js/main.js`. The contact form and every email link use it.
-- **LinkedIn**: the "Or reach me here" list in `index.html`.
-- **Photo**: add a 4:5 portrait as `images/me.jpg` and swap it in (instructions in the About section of `index.html`).
+- **Email**: `CONTACT.email` at the top of `js/main.js` (the contact form uses it) and the mailto links in `index.html`.
+- **LinkedIn / GitHub**: the "Or reach me here" list, the About facts and the footer in `index.html`.
+- **Photo**: `images/me.jpg`, 4:5 (1080 × 1350).
 
 ## Run it locally
 

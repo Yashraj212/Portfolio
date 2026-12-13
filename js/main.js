@@ -6,7 +6,7 @@
    [data-email] link on the page points to it too.
    ========================================================== */
 const CONTACT = {
-  email: "",          // e.g. "you@example.com"  (empty = the form asks people to use GitHub)
+  email: "yashrajchavan5143@gmail.com",
   subject: "Website enquiry",
 };
 
