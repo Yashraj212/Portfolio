@@ -41,8 +41,9 @@ then open http://localhost:5190.
 ## Put it live (GitHub Pages, free)
 
 Repo **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
-branch `main`, folder `/ (root)`. The site appears at
-https://yashraj212.github.io/Portfolio/ a minute later, and every push updates it.
+branch `main`, folder `/ (root)`. It is live at https://byyashraj.com (the `CNAME`
+file holds the domain; DNS is at GoDaddy: four A records for `@` to 185.199.108–111.153
+and `www` as a CNAME to yashraj212.github.io). Every push updates it a minute later.
 
 ## Refreshing the screenshots
 
