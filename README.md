@@ -5,8 +5,8 @@ and ultramarine (`#2340c9`) on warm paper, overlapping where they meet, with a d
 mode that keeps the same two inks. Headlines in Instrument Serif, everything else in
 Satoshi. The hero prints the name in halftone dots on a canvas, and the cursor inks them solid.
 
-Case studies: the [BodyCulture Tattoo Studio](https://chrollo1754.github.io/bodyculturetattoo/)
-site (a real client) and [STRATA](https://yashraj5143.github.io/architecture/), a concept
+Case studies: the [BodyCulture Tattoo Studio](https://bodyculture-tattoo.vercel.app/)
+site (a real client) and [STRATA](https://strata-atelier.vercel.app/), a concept
 architecture site that can be played with inside the page. There's also an Ink Lab where
 visitors print their own business name in two inks. Plain HTML, CSS and JavaScript, no build step.
 

@@ -7,7 +7,7 @@ const CONTACT = {
   email: "yashrajchavan5143@gmail.com",
   subject: "Website enquiry",
 };
-const STRATA_URL = "https://yashraj5143.github.io/architecture/";
+const STRATA_URL = "https://strata-atelier.vercel.app/";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
