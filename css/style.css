@@ -490,6 +490,12 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .email-big:hover { border-color: #fff; }
 .copy-btn { font-size: 13px; font-weight: 700; padding: 8px 16px; border-radius: 99px; border: 1.5px solid rgba(255, 255, 255, .6); transition: background .25s, color .25s; }
 .copy-btn:hover, .copy-btn.is-done { background: #fff; color: var(--band-red); }
+/* WhatsApp: a dark ink pill printed slightly off register (blue plate behind) */
+.wa-btn { height: 58px; padding: 0 24px 0 18px; gap: 12px; margin: 0 0 30px; font-size: 16px; font-weight: 700; box-shadow: 7px 7px 0 var(--blue); transition: background .25s, box-shadow .35s var(--ease), translate .5s var(--ease); }
+.wa-btn:hover { background: var(--blue); box-shadow: 3px 3px 0 var(--night); }
+.wa-ico { width: 24px; height: 24px; flex: none; fill: currentColor; }
+.wa-num { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .3); font-size: 14px; font-weight: 500; opacity: .75; }
+@media (max-width: 440px) { .wa-num { display: none; } }
 .elsewhere { display: flex; gap: 22px; font-weight: 700; }
 .elsewhere a { text-decoration: none; }
 .elsewhere a:hover { text-decoration: underline; }
