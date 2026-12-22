@@ -7,10 +7,11 @@
   <meta name="description" content="Yashraj Chavan designs and codes websites from scratch: a live site for a tattoo studio in Navi Mumbai and an interactive 3D architecture studio concept.">
   <meta name="theme-color" content="#f4f1ec">
 
-  <!-- Apply saved / device theme before paint, so there's no flash -->
+  <!-- Light or dark follows the visitor's phone/computer setting on every visit.
+       The moon/sun button only changes it for the current visit. Set before paint, so there's no flash. -->
   <script>
     (function () {
-      var t; try { t = localStorage.getItem("yc-theme"); } catch (e) {}
+      var t; try { localStorage.removeItem("yc-theme"); t = sessionStorage.getItem("yc-theme"); } catch (e) {}
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
       document.documentElement.classList.add("js");
@@ -556,6 +557,6 @@
     <figure class="lb-figure"><img alt=""><figcaption class="lb-cap"><strong></strong> <span></span></figcaption></figure>
   </dialog>
 
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>

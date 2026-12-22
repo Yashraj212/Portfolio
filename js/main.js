@@ -43,13 +43,15 @@ function setTheme(t, save) {
   document.documentElement.dataset.theme = t;
   themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
   metaTheme.setAttribute("content", t === "dark" ? "#14121b" : "#f4f1ec");
-  if (save) try { localStorage.setItem("yc-theme", t); } catch (e) {}
+  // the button's choice lasts for this visit only; the next visit follows the device again
+  if (save) try { sessionStorage.setItem("yc-theme", t); } catch (e) {}
   ink.recolor();
 }
 themeBtn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true));
+// the phone switches light/dark (by hand or at sunset) while the page is open: follow it
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-  let saved; try { saved = localStorage.getItem("yc-theme"); } catch (err) {}
-  if (!saved) setTheme(e.matches ? "dark" : "light");
+  try { sessionStorage.removeItem("yc-theme"); } catch (err) {}
+  setTheme(e.matches ? "dark" : "light");
 });
 
 /* ---------- Phone menu ---------- */
