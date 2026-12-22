@@ -2,9 +2,13 @@
 
 A one-page portfolio styled like a two-colour risograph print: signal red (`#de2430`)
 and ultramarine (`#2340c9`) on warm paper, overlapping where they meet, with a dark
-mode that keeps the same two inks. One typeface, Poppins. The main case
-study is the [BodyCulture Tattoo Studio](https://chrollo1754.github.io/bodyculturetattoo/)
-site. Plain HTML, CSS and JavaScript, no build step.
+mode that keeps the same two inks. Headlines in Instrument Serif, everything else in
+Satoshi. The hero prints the name in halftone dots on a canvas, and the cursor inks them solid.
+
+Case studies: the [BodyCulture Tattoo Studio](https://chrollo1754.github.io/bodyculturetattoo/)
+site (a real client) and [STRATA](https://yashraj5143.github.io/architecture/), a concept
+architecture site that can be played with inside the page. There's also an Ink Lab where
+visitors print their own business name in two inks. Plain HTML, CSS and JavaScript, no build step.
 
 ## Files
 
@@ -16,7 +20,8 @@ js/main.js        theme switch, menu, hero pointer effects, case-study screen sw
                   photo viewer, process line, contact form
 images/work/      screenshots of the BodyCulture site (light, dark, phone, full page)
 images/brand/     favicon
-fonts/            Poppins (self-hosted, OFL licence)
+fonts/            Instrument Serif (self-hosted, OFL). Satoshi loads from Fontshare,
+                  because its licence doesn't allow the files in a public repo
 ```
 
 ## Contact details
