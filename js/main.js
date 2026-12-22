@@ -76,7 +76,27 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   const y = id === "top" ? 0 : target.getBoundingClientRect().top + scrollY - header.offsetHeight + 1;
   scrollTo({ top: y, behavior: calm.matches ? "auto" : "smooth" });
-  history.replaceState(null, "", id === "top" ? location.pathname : "#" + id);
+  // The address bar stays plain (byyashraj.com), never byyashraj.com/#section
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+});
+
+/* Someone opens a shared link like byyashraj.com/#contact: go to that section
+   (below the header), then tidy the address bar back to byyashraj.com */
+if (location.hash) {
+  const arrival = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  history.replaceState(history.state, "", location.pathname + location.search);
+  const goThere = () => { if (arrival) scrollTo({ top: arrival.getBoundingClientRect().top + scrollY - header.offsetHeight + 1, behavior: "auto" }); };
+  goThere();
+  const y0 = scrollY;
+  // pictures above it may still be loading and push it down: line it up again once they have,
+  // unless the visitor has already scrolled away by themselves
+  addEventListener("load", () => setTimeout(() => { if (Math.abs(scrollY - y0) < 8) goThere(); }, 60), { once: true });
+}
+/* ...or types / pastes a #link while already on the page */
+addEventListener("hashchange", () => {
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - header.offsetHeight + 1, behavior: "auto" });
 });
 
 /* ---------- Reveal on scroll ---------- */
