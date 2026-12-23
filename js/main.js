@@ -288,7 +288,7 @@ const peek = $(".peek"), peekImg = $(".peek img");
 let pkx = 0, pky = 0, pgx = 0, pgy = 0;
 $$(".index-row").forEach((row) => {
   row.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || !row.dataset.peek) return; // rows without a picture (case 03, for now) show none
     peekImg.src = row.dataset.peek;
     peek.classList.add("is-on");
   });
@@ -313,7 +313,9 @@ let lastY = scrollY;
 function onScroll() {
   const y = scrollY;
   header.classList.toggle("is-solid", y > 30);
-  if (!nav.classList.contains("is-open")) {
+  // on phones the header (and its Email me button) never slides away
+  if (innerWidth <= 760) header.classList.remove("is-hidden");
+  else if (!nav.classList.contains("is-open")) {
     if (y > innerHeight && y > lastY + 4) header.classList.add("is-hidden");
     else if (y < lastY - 4 || y < innerHeight) header.classList.remove("is-hidden");
   }
