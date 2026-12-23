@@ -301,7 +301,6 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .result-label { margin: 0 0 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-text); }
 .result p:last-child { margin: 0; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
 /* [PLACEHOLDER] text still to be filled in */
-.ph { display: inline-block; font-family: var(--sans); font-size: 14px; font-style: normal; font-weight: 500; line-height: 1.45; letter-spacing: 0; padding: 3px 9px; border: 1.5px dashed var(--red); border-radius: 6px; color: var(--red-text); background: color-mix(in srgb, var(--red) 7%, transparent); vertical-align: middle; }
 
 /* Client quote: a self-contained block at the end of a case; deleting it changes nothing else */
 .quote-wrap { margin-top: clamp(64px, 8vw, 120px); }
@@ -316,9 +315,7 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 
 /* Case 03: the agent */
 .agent { border-top: 1.5px solid var(--ink); }
-.agent-show { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
-.agent-shot { margin: 0; border-radius: 16px; background: var(--card); --pr-x: 16px; --pr-y: 16px; }
-.shot-slot { position: relative; z-index: 2; aspect-ratio: 16 / 10; display: grid; place-items: center; border-radius: 0 0 16px 16px; background: var(--paper-2); }
+.agent-side { max-width: 720px; }
 .agent-side .term { margin-bottom: 20px; }
 
 .scroller { overflow: hidden; }
@@ -574,7 +571,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 @media (max-width: 1080px) {
   .nav { gap: 18px; }
   .hero-bottom { grid-template-columns: 1fr; }
-  .case-head, .story, .lab-grid, .about-grid, .faq-grid, .contact-grid, .phones-grid, .agent-show { grid-template-columns: 1fr; }
+  .case-head, .story, .lab-grid, .about-grid, .faq-grid, .contact-grid, .phones-grid { grid-template-columns: 1fr; }
   .stage-wrap { position: relative; top: 0; }
   .steps-story li { min-height: 0; opacity: 1; padding: 24px 0; border-top: 1px solid var(--rule); }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 48px; }
