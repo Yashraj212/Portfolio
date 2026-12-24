@@ -547,7 +547,10 @@ let dragged = false;
     off.style.setProperty("--p", (o / +off.max) * 100 + "%");
     poster.classList.toggle("is-italic", italic.checked);
     poster.classList.toggle("has-dots", dots.checked);
-    cta.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent("A website for " + text)}`;
+    const said = nameIn.value.trim()
+      ? `Hi Yashraj, I'd like a website for ${nameIn.value.trim()}. I made a poster for it in your Ink Lab.`
+      : "Hi Yashraj, I saw the Ink Lab on your portfolio and I'd like a website like that.";
+    cta.href = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(said)}`;
     fit(text);
   }
   [nameIn, off, italic, dots].forEach((el) => el.addEventListener("input", update));
