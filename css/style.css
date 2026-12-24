@@ -76,7 +76,7 @@ body::after { /* paper grain over everything */
   background-image: var(--grain); opacity: .07; mix-blend-mode: multiply;
 }
 [data-theme="dark"] body::after { opacity: .1; mix-blend-mode: screen; }
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 em { font-style: italic; }
@@ -280,7 +280,7 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .stage-screens { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 0 0 16px 16px; background: var(--card); z-index: 2; }
 .screen { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity .6s var(--ease), transform .8s var(--ease); }
 .screen.is-active { opacity: 1; transform: none; }
-.screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.screen img, .screen video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .screen.scroller img { height: auto; }
 .stage-zoom { position: absolute; right: 14px; bottom: 14px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; transition: background .25s, transform .3s var(--ease); }
 .stage-zoom:hover { background: var(--red); transform: scale(1.08); }
@@ -317,7 +317,7 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .app-show { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
 .app-shot { margin: 0; border-radius: 16px; background: var(--card); --pr-x: 16px; --pr-y: 16px; }
 .app-shot picture { display: block; }
-.app-shot img { position: relative; z-index: 2; display: block; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
+.app-shot img, .app-shot video { position: relative; z-index: 2; display: block; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
 .app-side .term { margin-bottom: 26px; }
 .app-thumb { margin: 0 0 30px; border-radius: 12px; }
 .app-thumb img { position: relative; z-index: 2; display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
@@ -360,7 +360,7 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .phones-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 28px); perspective: 1200px; }
 .phone { transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s var(--ease); }
 .phone:nth-child(2) { translate: 0 -36px; }
-.phone > img, .phone .scroller { border-radius: 26px; aspect-ratio: 9 / 19.5; width: 100%; object-fit: cover; object-position: top; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5); border: 5px solid #111; background: #111; }
+.phone > img, .phone > video, .phone .scroller { display: block; border-radius: 26px; aspect-ratio: 9 / 19.5; width: 100%; object-fit: cover; object-position: top; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5); border: 5px solid #111; background: #111; }
 .can-zoom { cursor: zoom-in; }
 
 /* ---------- STRATA ---------- */
@@ -397,8 +397,8 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .strip.is-dragging .frame { pointer-events: none; }
 .frame { flex: 0 0 clamp(290px, 44vw, 640px); scroll-snap-align: start; }
 .frame picture { display: block; }
-.frame img { border-radius: 12px; border: 1px solid var(--rule); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; transition: transform .5s var(--ease); -webkit-user-drag: none; user-select: none; }
-.frame:hover img { transform: translateY(-4px) rotate(-.4deg); }
+.frame img, .frame video { display: block; border-radius: 12px; border: 1px solid var(--rule); aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; transition: transform .5s var(--ease); -webkit-user-drag: none; user-select: none; }
+.frame:hover img, .frame:hover video { transform: translateY(-4px) rotate(-.4deg); }
 .frame-cap { padding-top: 16px; font-weight: 700; font-size: 17px; display: grid; grid-template-columns: 34px 1fr; }
 .frame-cap b { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--red); font-size: 22px; line-height: 1; grid-row: span 2; }
 .frame-cap span { font-weight: 400; color: var(--ink-2); font-size: 15px; }
@@ -573,13 +573,15 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .footer-base p { margin: 0; }
 .footer-base a { text-decoration: none; font-weight: 500; color: var(--ink); }
 
+[hidden] { display: none !important; }
+
 /* ---------- Lightbox ---------- */
 .lightbox { border: 0; padding: 0; max-width: none; max-height: none; width: 100vw; height: 100vh; background: rgba(20, 18, 27, .94); color: #fff; }
 .lightbox[open] { display: grid; place-items: center; animation: lb-in .3s var(--ease); }
 .lightbox::backdrop { background: transparent; }
 @keyframes lb-in { from { opacity: 0; } }
 .lb-figure { margin: 0; display: grid; gap: 14px; justify-items: center; max-width: 92vw; }
-.lb-figure img { max-height: 80vh; width: auto; border-radius: 10px; }
+.lb-figure img, .lb-figure video { max-width: 92vw; max-height: 80vh; width: auto; border-radius: 10px; }
 .lb-cap { font-size: 15px; } .lb-cap span { opacity: .7; }
 .lb-btn { position: fixed; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .1); display: grid; place-items: center; color: #fff; }
 .lb-btn:hover { background: var(--red); }
@@ -625,7 +627,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .facts div { padding-bottom: 10px; }
   .phones-row { gap: 10px; }
   .phone:nth-child(2) { translate: 0 -18px; }
-  .phone > img, .phone .scroller { border-radius: 15px; border-width: 3px; }
+  .phone > img, .phone > video, .phone .scroller { border-radius: 15px; border-width: 3px; }
   .print::before { transform: translate(8px, 8px); }
   .print::after { transform: translate(-6px, 14px); }
   .live-play { padding: 12px 18px 12px 12px; gap: 12px; }
@@ -634,11 +636,11 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
   .live-dot::after { left: 15px; top: 11px; }
   .strip-head { flex-direction: column; gap: 6px; }
   .frame { flex-basis: 82vw; }
-  .frame img { aspect-ratio: 840 / 680; } /* the phone close-ups swapped in by <picture> */
+  .frame img, .frame video { aspect-ratio: 840 / 680; } /* the phone close-ups swapped in by <picture> */
   /* BodyCulture story: the shrunken full-page frame gives way to one close-up per step */
   .stage-wrap { display: none; }
   .st-shot { display: block; margin-top: 22px; max-width: 440px; border-radius: 12px; }
-  .st-shot img { position: relative; z-index: 2; width: 100%; border-radius: 12px; border: 1px solid var(--rule); }
+  .st-shot img, .st-shot video { display: block; position: relative; z-index: 2; width: 100%; border-radius: 12px; border: 1px solid var(--rule); }
   .case-results { grid-template-columns: 1fr; gap: 28px; }
   .case-quote { padding-left: 48px; }
   .steps { grid-template-columns: 1fr; }

@@ -375,6 +375,62 @@ const sio = new IntersectionObserver((entries) => {
 }, { threshold: 0.2 });
 scrollers.forEach((sc) => sio.observe(sc));
 
+/* ---------- Screen recordings in place of the stills ----------
+   An image with data-clip gets a silent looping video of the real site laid over it.
+   data-clip-m is the phone close-up, for screens up to 760px wide (where <picture>
+   swaps in a close-up too); without it the still stays on phones. A clip only
+   downloads once it is on screen, and pauses when it leaves. Reduced motion or
+   data saver: the stills stay. */
+const phoneMQ = matchMedia("(max-width: 760px)");
+const clips = [];
+if (!calm.matches && !(navigator.connection && navigator.connection.saveData)) {
+  $$("img[data-clip]").forEach((img) => {
+    const holder = img.closest("picture") || img;
+    const v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.className = `${img.className} clip`;
+    v.setAttribute("role", "img");
+    v.setAttribute("aria-label", img.alt);
+    v.width = +img.getAttribute("width"); v.height = +img.getAttribute("height");
+    Object.assign(v.dataset, { title: img.dataset.title || "", sub: img.dataset.sub || "" });
+    holder.after(v);
+    clips.push({ img, holder, v, src: "", seen: false, posterM: $("source", holder)?.getAttribute("srcset") });
+  });
+}
+function clipSrc(c) {
+  if (!phoneMQ.matches) return c.img.dataset.clip;
+  return c.img.dataset.clipM || (c.holder === c.img ? c.img.dataset.clip : "");
+}
+function syncClip(c) {
+  const want = clipSrc(c);
+  c.holder.hidden = !!want;
+  c.v.hidden = !want;
+  if (c.src !== want) {
+    c.src = want;
+    const m = phoneMQ.matches && c.posterM ? $("source", c.holder) : null;
+    c.v.poster = m ? c.posterM : c.img.getAttribute("src");
+    c.v.width = +(m || c.img).getAttribute("width");
+    c.v.height = +(m || c.img).getAttribute("height");
+    if (!want) { c.v.removeAttribute("src"); c.v.load(); }
+    else if (c.v.getAttribute("src")) { c.v.src = want; }
+  }
+  const screen = c.v.closest(".screen");
+  const live = want && c.seen && (!screen || screen.classList.contains("is-active"));
+  if (live) {
+    if (c.v.getAttribute("src") !== want) c.v.src = want;
+    c.v.play().catch(() => {});
+  } else if (!c.v.paused) c.v.pause();
+}
+const syncClips = () => clips.forEach(syncClip);
+const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+  const c = clips.find((x) => x.v === en.target);
+  c.seen = en.isIntersecting;
+  syncClip(c);
+}), { rootMargin: "150px 0px" });
+clips.forEach((c) => { syncClip(c); cio.observe(c.v); });
+phoneMQ.addEventListener("change", syncClips);
+
 /* ---------- Case study: the screen changes with the story ---------- */
 const storySteps = $$(".steps-story li");
 const screens = $$("#stage .screen");
@@ -387,6 +443,7 @@ function showStep(i) {
   screens.forEach((s, k) => s.classList.toggle("is-active", k === i));
   stageN.textContent = i + 1;
   updatePlaying();
+  syncClips();
 }
 const so = new IntersectionObserver((entries) => {
   entries.forEach((en) => { if (en.isIntersecting) showStep(storySteps.indexOf(en.target)); });
@@ -561,11 +618,20 @@ $$("[data-copy]").forEach((btn) => {
 /* ---------- Lightbox ---------- */
 const lb = $("#lightbox");
 const lbImg = $(".lb-figure img", lb);
+const lbVid = $(".lb-vid", lb);
 let group = [], index = 0;
 function show(i) {
   index = (i + group.length) % group.length;
   const it = group[index];
-  lbImg.src = it.src; lbImg.alt = it.alt;
+  lbImg.hidden = !!it.clip; lbVid.hidden = !it.clip;
+  if (it.clip) {
+    lbImg.removeAttribute("src");
+    lbVid.poster = it.src; lbVid.src = it.clip; lbVid.setAttribute("aria-label", it.alt);
+    lbVid.play().catch(() => {});
+  } else {
+    lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load();
+    lbImg.src = it.src; lbImg.alt = it.alt;
+  }
   $(".lb-cap strong", lb).textContent = it.title;
   $(".lb-cap span", lb).textContent = it.sub;
   $(".lb-prev", lb).hidden = $(".lb-next", lb).hidden = group.length < 2;
@@ -577,7 +643,8 @@ function openBox(items, i) {
 $(".stage-zoom").addEventListener("click", () => {
   const items = screens.map((s, k) => {
     const img = $("img", s);
-    return { src: k === 0 ? "images/work/bc-home-light.jpg" : img.src, alt: img.alt, title: $("h3", storySteps[k]).textContent, sub: "BodyCulture Tattoo Studio" };
+    const c = clips.find((x) => x.img === img);
+    return { src: k === 0 ? "images/work/bc-home-light.jpg" : img.src, clip: c && c.src, alt: img.alt, title: $("h3", storySteps[k]).textContent, sub: "BodyCulture Tattoo Studio" };
   });
   openBox(items, activeStep);
 });
@@ -585,10 +652,14 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest(".can-zoom");
   if (!el || dragged) return;
   const g = el.closest("[data-zoom-group]");
-  const els = g ? $$(".can-zoom", g) : [el];
-  openBox(els.map((x) => ({ src: x.currentSrc || x.src, alt: x.alt, title: x.dataset.title || "", sub: x.dataset.sub || "" })), els.indexOf(el));
+  const els = g ? $$(".can-zoom", g).filter((x) => x.getClientRects().length) : [el];
+  openBox(els.map((x) => {
+    if (x.tagName === "VIDEO") return { src: x.poster, clip: clips.find((c) => c.v === x).src, alt: x.getAttribute("aria-label"), title: x.dataset.title || "", sub: x.dataset.sub || "" };
+    return { src: x.currentSrc || x.src, alt: x.alt, title: x.dataset.title || "", sub: x.dataset.sub || "" };
+  }), els.indexOf(el));
 });
 $(".lb-close", lb).addEventListener("click", () => lb.close());
+lb.addEventListener("close", () => lbVid.pause());
 $(".lb-prev", lb).addEventListener("click", () => show(index - 1));
 $(".lb-next", lb).addEventListener("click", () => show(index + 1));
 lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
