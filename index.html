@@ -37,7 +37,7 @@
   <!-- Satoshi is served by Fontshare, as its licence asks (the files can't sit in a public repo) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&amp;display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <script type="application/ld+json">
   {
@@ -157,11 +157,11 @@
             <span class="ix-meta">Concept site</span><span class="ix-meta">2026</span>
             <span class="ix-tag ix-live">Live</span>
           </a></li>
-          <li><a class="index-row" href="#agent" data-cursor="Read case">
+          <li><a class="index-row" href="#blindspot" data-peek="images/work/bs-landing.jpg" data-cursor="Read case">
             <span class="ix-no">03</span>
-            <span class="ix-name">AI work agent<em>Office jobs done from one plain sentence</em></span>
-            <span class="ix-meta">Python tool</span><span class="ix-meta">2026</span>
-            <span class="ix-tag">In testing</span>
+            <span class="ix-name">Blindspot<em>Finds the local clients the internet missed</em></span>
+            <span class="ix-meta">Web app</span><span class="ix-meta">2026</span>
+            <span class="ix-tag ix-live">Live</span>
           </a></li>
         </ol>
       </div>
@@ -357,41 +357,50 @@
 
     </section>
 
-    <!-- ============ CASE 03: AI work agent ============ -->
-    <section class="case agent" id="agent" aria-labelledby="agent-title">
+    <!-- ============ CASE 03: Blindspot ============ -->
+    <section class="case blindspot" id="blindspot" aria-labelledby="bs-title">
       <div class="wrap case-head">
         <div class="case-title">
-          <p class="case-no reveal"><b>03</b> / Personal project · Python</p>
-          <h2 class="h2 reveal" id="agent-title">AI work <em>agent</em></h2>
+          <p class="case-no reveal"><b>03</b> / Own product · Web app</p>
+          <h2 class="h2 reveal" id="bs-title">Blind<em>spot</em></h2>
         </div>
         <div class="case-intro reveal">
-          <p>An agent for the dull parts of office work, running on a Windows laptop. You type what you need in plain English, Claude picks the right tool, and every action passes through a safety layer I wrote that asks before anything sensitive and logs what it did.</p>
+          <p>A members-only tool for freelancers who sell websites, social media and video. Pick what you sell and an area, and it scans the map for every local business with no website, no Instagram or a half-empty listing, scores each one out of 100 and writes the first message for you.</p>
           <dl class="facts">
-            <div><dt>My part</dt><dd>Design, Python code and the safety layer</dd></div>
-            <div><dt>Built with</dt><dd>Python and the Claude API</dd></div>
-            <div><dt>Status</dt><dd>Excel and safety tools work; the agent loop is in testing</dd></div>
+            <div><dt>My part</dt><dd>Idea, design, front end and the search API</dd></div>
+            <div><dt>Built with</dt><dd>JavaScript, Leaflet and Vercel Functions</dd></div>
+            <div><dt>Data</dt><dd>OpenStreetMap, any city</dd></div>
           </dl>
+          <a class="btn btn-red" href="https://blindspot-leads.vercel.app/" target="_blank" rel="noopener" data-magnetic>Visit the live site ↗</a>
         </div>
       </div>
 
       <div class="wrap case-results">
         <div class="result reveal">
           <p class="result-label"><svg class="reg-i"><use href="#reg"/></svg> What it does</p>
-          <p>Reads, cleans, filters and totals Excel files, takes browser screenshots and works desktop apps, all from one plain sentence. Files you give it are never changed: results are saved as new files.</p>
+          <p>Finds the businesses near you that need what you sell, ranks them by how likely they are to say yes, and writes a pitch in a friendly, direct or Hinglish tone that goes out on WhatsApp in one tap.</p>
         </div>
         <div class="result reveal">
           <p class="result-label"><svg class="reg-i"><use href="#reg"/></svg> What I built</p>
-          <p>A plugin system where one new file adds one new skill, and a single gateway that checks every action against a policy, asks for approval on sensitive ones, keeps an audit log and stops instantly at a kill switch.</p>
+          <p>A map search that runs on the server and only answers to member codes, a score that changes with what you sell, a drag-and-drop pipeline with follow-ups, and charts of which trades and areas have the biggest gaps.</p>
         </div>
       </div>
 
-      <div class="wrap agent-show">
-        <div class="agent-side">
-          <pre class="term" aria-label="Example run"><span class="p">&gt;</span> total sales by region, east only
-<span class="c">  read_sheet   sample_sales.xlsx</span>
-<span class="c">  filter_rows  region = East</span>
-<span class="c">  saved        output/sales_east.xlsx</span></pre>
-          <ul class="tags"><li>Python</li><li>Claude API</li><li>pandas</li><li>openpyxl</li><li>Playwright</li><li>pywinauto</li></ul>
+      <div class="wrap app-show" data-zoom-group>
+        <figure class="app-shot print reveal">
+          <div class="browser-bar" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="url">blindspot-leads.vercel.app</span>
+          </div>
+          <picture><source media="(max-width: 760px)" srcset="images/work/bs-m-lead.jpg" width="840" height="680"><img class="can-zoom" src="images/work/bs-app.jpg" alt="Blindspot after a scan of Bandra West: a ranked list of leads, the map dotted with hot, warm and cold businesses, and a dental clinic opened to show why it scores 90 and the pitch written for it" width="1600" height="1000" loading="lazy" data-title="Every lead, scored" data-sub="A real scan of Bandra West, with one clinic opened"></picture>
+        </figure>
+        <div class="app-side">
+          <pre class="term" aria-label="Example scan"><span class="p">&gt;</span> scan Bandra West, 2 km, websites
+<span class="c">  580 businesses on the map</span>
+<span class="c">  529 with no website listed</span>
+<span class="c">  51 hot leads, best first</span></pre>
+          <figure class="app-thumb print-sm reveal"><img class="can-zoom" src="images/work/bs-insights.jpg" alt="Blindspot insights: totals for the scan, bars of businesses without a website by trade and by neighbourhood, and a suggestion to start with clinics and dentists" width="1600" height="1000" loading="lazy" data-title="Where the gaps are" data-sub="Which trades and neighbourhoods to pitch first"></figure>
+          <ul class="tags"><li>JavaScript</li><li>Leaflet</li><li>OpenStreetMap</li><li>Node.js</li><li>Vercel Functions</li></ul>
         </div>
       </div>
     </section>
@@ -477,6 +486,32 @@
       </div>
     </section>
 
+    <!-- ============ OFFER ============ (main.js hides this after the offer ends on 9 Jan 2027) -->
+    <section class="section offer" id="offer" aria-labelledby="offer-title" data-offer>
+      <div class="wrap">
+        <header class="run-head reveal"><span>Run 05</span><span>New Year offer</span><span>20 slots</span></header>
+        <div class="offer-grid">
+          <div class="offer-copy">
+            <h2 class="h2 reveal" id="offer-title">A website for your business, <em>₹5,000.</em></h2>
+            <p class="section-sub reveal">Designed and coded from a blank page, like everything above, and live in 7 days.</p>
+            <ul class="offer-list reveal">
+              <li>A site that looks right on every phone</li>
+              <li>A WhatsApp button for bookings</li>
+              <li>Google Maps, your photos and your prices</li>
+              <li>Free hosting, no monthly fees</li>
+            </ul>
+          </div>
+          <div class="ticket print reveal"><div class="ticket-in">
+            <p class="ticket-top"><span>Proof 05</span><span>Only 20 slots</span></p>
+            <p class="ticket-price"><span class="rupee">₹</span>5,000</p>
+            <p class="ticket-split"><span>₹2,500 to book your slot</span><span>₹2,500 when it goes live</span></p>
+            <a class="btn btn-red btn-block" href="https://wa.me/918779414176?text=Hi%20Yashraj%2C%20I%27d%20like%20to%20book%20a%20slot%20for%20the%20%E2%82%B95%2C000%20website." target="_blank" rel="noopener" data-magnetic>Book a slot on WhatsApp</a>
+            <p class="ticket-foot">New Year price. Ends 9 January, or when the 20 slots are gone.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PROJECTS ============ -->
     <section class="section projects" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
@@ -504,7 +539,26 @@
             </div>
           </details>
           <details class="row">
-            <summary><span class="row-no">03</span><span class="row-title">Machine learning lab</span><span class="row-what">Ten notebooks, from neurons to clustering</span><span class="row-plus" aria-hidden="true"></span></summary>
+            <summary><span class="row-no">03</span><span class="row-title">Blindspot</span><span class="row-what">Members-only client finder for freelancers</span><span class="row-plus" aria-hidden="true"></span></summary>
+            <div class="row-body">
+              <p>Scans any area on the open map for local businesses with no website or social presence, scores them, writes the pitch and tracks replies in a pipeline. Member codes are checked on the server, so the search only answers to members.</p>
+              <ul class="tags"><li>JavaScript</li><li>Leaflet</li><li>OpenStreetMap</li><li>Vercel Functions</li></ul>
+              <a class="link" href="https://blindspot-leads.vercel.app/" target="_blank" rel="noopener">Open the live site ↗</a>
+            </div>
+          </details>
+          <details class="row">
+            <summary><span class="row-no">04</span><span class="row-title">AI work agent</span><span class="row-what">Desktop automation in Python</span><span class="row-plus" aria-hidden="true"></span></summary>
+            <div class="row-body">
+              <p>You type what you need in plain English and the agent picks the right tool: reading and cleaning Excel files, filtering and totalling, browsing and taking screenshots. It logs every step. Files you give it are never changed; results are saved as new files.</p>
+              <pre class="term" aria-label="Example run"><span class="p">&gt;</span> total sales by region, east only
+<span class="c">  read_sheet   sample_sales.xlsx</span>
+<span class="c">  filter_rows  region = East</span>
+<span class="c">  saved        output/sales_east.xlsx</span></pre>
+              <ul class="tags"><li>Python</li><li>Playwright</li><li>pandas</li><li>Claude API</li></ul>
+            </div>
+          </details>
+          <details class="row">
+            <summary><span class="row-no">05</span><span class="row-title">Machine learning lab</span><span class="row-what">Ten notebooks, from neurons to clustering</span><span class="row-plus" aria-hidden="true"></span></summary>
             <div class="row-body">
               <p>Coursework that goes from first principles to real data: house prices with regression, PCA on breast cancer data, a McCulloch&ndash;Pitts neuron, Naive Bayes, and customer groups found with hierarchical clustering.</p>
               <pre class="term" aria-label="Example code"><span class="p">&gt;</span> pca = PCA(n_components=2)
@@ -514,7 +568,7 @@
             </div>
           </details>
           <details class="row">
-            <summary><span class="row-no">04</span><span class="row-title">This portfolio</span><span class="row-what">The page you're reading</span><span class="row-plus" aria-hidden="true"></span></summary>
+            <summary><span class="row-no">06</span><span class="row-title">This portfolio</span><span class="row-what">The page you're reading</span><span class="row-plus" aria-hidden="true"></span></summary>
             <div class="row-body">
               <p>Hand-coded like the rest: Instrument Serif and Satoshi, two inks, a halftone name drawn on a canvas, no template and no framework. Every push to GitHub puts it live.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Canvas 2D</li><li>GitHub Pages</li></ul>
@@ -585,6 +639,7 @@
             <label for="f-need">What do you need?</label>
             <select id="f-need" name="need">
               <option value="">Not sure yet</option>
+              <option data-offer>The ₹5,000 website (New Year offer)</option>
               <option>A new website</option>
               <option>A redesign of my current site</option>
               <option>A one-page site</option>
@@ -634,6 +689,6 @@
     <figure class="lb-figure"><img alt=""><figcaption class="lb-cap"><strong></strong> <span></span></figcaption></figure>
   </dialog>
 
-  <script src="js/main.js?v=9" defer></script>
+  <script src="js/main.js?v=10" defer></script>
 </body>
 </html>

@@ -300,7 +300,6 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .result { border-top: 1.5px solid var(--ink); padding-top: 18px; }
 .result-label { margin: 0 0 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red-text); }
 .result p:last-child { margin: 0; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; }
-/* [PLACEHOLDER] text still to be filled in */
 
 /* Client quote: a self-contained block at the end of a case; deleting it changes nothing else */
 .quote-wrap { margin-top: clamp(64px, 8vw, 120px); }
@@ -313,10 +312,30 @@ body.has-cursor .cursor.is-on { opacity: 1; }
 .case-quote figcaption { margin-top: 20px; display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .case-quote figcaption::before { content: ""; width: 28px; height: 2px; background: var(--red); }
 
-/* Case 03: the agent */
-.agent { border-top: 1.5px solid var(--ink); }
-.agent-side { max-width: 720px; }
-.agent-side .term { margin-bottom: 20px; }
+/* Case 03: Blindspot */
+.blindspot { border-top: 1.5px solid var(--ink); }
+.app-show { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.app-shot { margin: 0; border-radius: 16px; background: var(--card); --pr-x: 16px; --pr-y: 16px; }
+.app-shot picture { display: block; }
+.app-shot img { position: relative; z-index: 2; display: block; width: 100%; height: auto; border-radius: 0 0 16px 16px; }
+.app-side .term { margin-bottom: 26px; }
+.app-thumb { margin: 0 0 30px; border-radius: 12px; }
+.app-thumb img { position: relative; z-index: 2; display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); }
+
+/* The New Year offer: a price ticket printed in two inks */
+.offer { border-top: 1.5px solid var(--ink); }
+.offer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: center; }
+.offer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.offer-list li { display: flex; align-items: baseline; gap: 14px; font-size: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.offer-list li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 3px 2px 0 var(--blue); translate: 0 -1px; }
+.ticket { border-radius: 22px; --pr-x: 14px; --pr-y: 14px; max-width: 480px; justify-self: end; width: 100%; }
+.ticket-in { position: relative; z-index: 2; border-radius: inherit; background: var(--card); border: 1.5px solid var(--ink); padding: clamp(24px, 3vw, 36px); }
+.ticket-top { display: flex; justify-content: space-between; margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ticket-top span:last-child { color: var(--red-text); }
+.ticket-price { margin: 0; font-family: var(--serif); font-size: clamp(88px, 10vw, 148px); line-height: .95; letter-spacing: -.03em; }
+.ticket-price .rupee { font-size: .5em; vertical-align: .62em; margin-right: 6px; color: var(--red-text); }
+.ticket-split { display: grid; gap: 4px; margin: 14px 0 22px; padding: 16px 0; border-block: 1.5px dashed var(--rule-strong); font-size: 15px; color: var(--ink-2); }
+.ticket-foot { margin: 14px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 
 .scroller { overflow: hidden; }
 .scroller img { width: 100%; height: auto; will-change: transform; }
@@ -571,7 +590,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 @media (max-width: 1080px) {
   .nav { gap: 18px; }
   .hero-bottom { grid-template-columns: 1fr; }
-  .case-head, .story, .lab-grid, .about-grid, .faq-grid, .contact-grid, .phones-grid { grid-template-columns: 1fr; }
+  .case-head, .story, .lab-grid, .about-grid, .faq-grid, .contact-grid, .phones-grid, .app-show, .offer-grid { grid-template-columns: 1fr; }
+  .ticket { justify-self: start; }
   .stage-wrap { position: relative; top: 0; }
   .steps-story li { min-height: 0; opacity: 1; padding: 24px 0; border-top: 1px solid var(--rule); }
   .steps { grid-template-columns: 1fr 1fr; row-gap: 48px; }

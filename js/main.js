@@ -8,6 +8,10 @@ const CONTACT = {
   subject: "Website enquiry",
 };
 const STRATA_URL = "https://strata-atelier.vercel.app/";
+// The ₹5,000 New Year offer ends at the end of 9 Jan 2027 (India time); after that the
+// offer section and its contact form option take themselves off the page.
+const OFFER_ENDS = Date.parse("2027-01-09T23:59:59+05:30");
+if (Date.now() > OFFER_ENDS) document.querySelectorAll("[data-offer]").forEach((el) => el.remove());
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
