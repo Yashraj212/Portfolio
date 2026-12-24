@@ -1,9 +1,10 @@
 /* ==========================================================
    Yashraj Chavan, portfolio — "Proof sheet"
    ----------------------------------------------------------
-   CONTACT: the email the contact form and Ink Lab write to.
+   CONTACT: the WhatsApp number and email the contact form and Ink Lab write to.
    ========================================================== */
 const CONTACT = {
+  whatsapp: "918779414176",
   email: "yashrajchavan5143@gmail.com",
   subject: "Website enquiry",
 };
@@ -676,25 +677,36 @@ lb.addEventListener("touchend", (e) => {
   touchX = null;
 });
 
-/* ---------- Contact form: writes the email and opens the email app ---------- */
+/* ---------- Contact form: writes the message and opens WhatsApp ----------
+   No server: the visitor's own WhatsApp sends it to CONTACT.whatsapp.
+   The link under the button sends the same text by email instead. */
 const form = $("#contact-form");
 const formErr = $(".form-error", form);
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
+function formMessage() {
   const name = form.name.value.trim();
   const msg = form.message.value.trim();
-  const fail = (text, field) => { formErr.textContent = text; formErr.hidden = false; field.focus(); };
+  const fail = (text, field) => { formErr.textContent = text; formErr.hidden = false; field.focus(); return null; };
   if (!name) return fail("Add your name so I know who's writing.", form.name);
   if (!msg) return fail("Tell me a little about the project.", form.message);
   formErr.hidden = true;
   const biz = form.business.value.trim();
-  const body = [
-    "Hi Yashraj,", "", msg, "",
+  return [
+    `Hi Yashraj, I'm ${name}.`, "", msg, "",
     ...(biz ? [`Business: ${biz}`] : []),
     ...(form.need.value ? [`Looking for: ${form.need.value}`] : []),
-    "", name,
-  ].join("\n").replace(/\n{3,}/g, "\n\n");
-  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.subject)}&body=${encodeURIComponent(body)}`;
+  ].join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = formMessage();
+  if (!text) return;
+  const url = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+  if (!open(url, "_blank", "noopener")) location.href = url;
+});
+$("[data-mail]", form).addEventListener("click", (e) => {
+  const text = formMessage();
+  if (!text) { e.preventDefault(); return; }
+  e.currentTarget.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.subject)}&body=${encodeURIComponent(text)}`;
 });
 
 /* ---------- Footer year ---------- */

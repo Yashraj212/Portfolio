@@ -551,6 +551,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .elsewhere a:hover { text-decoration: underline; }
 .contact-form { background: var(--paper); color: var(--ink); border-radius: 18px; padding: clamp(22px, 3vw, 36px); box-shadow: 14px 14px 0 rgba(27, 23, 38, .9); }
 .form-intro { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
+.form-send { gap: 10px; }
+.form-send .wa-ico { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.form-alt { margin: 14px 0 0; text-align: center; color: var(--ink-2); font-size: 14px; }
+.form-alt a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field { display: grid; gap: 6px; margin-bottom: 14px; }
 .field label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
